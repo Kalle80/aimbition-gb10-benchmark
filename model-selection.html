@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Open Source Models Always Available — Aimbition × Dell Technologies 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a2e38;--bg-deep:#142530;--bg-card:#1e3a47;--bg-card-dark:#0f1f28;--accent-teal:#3abfad;--accent-yellow:#f5d63d;--accent-orange:#e8943a;--accent-cyan:#4ac7e0;--accent-green:#76b900;--text:#e8eef0;--text-dim:#8aaab8;--text-muted:#4f7080;--border:rgba(255,255,255,0.07);--glow:rgba(58,191,173,0.06)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px 80px;position:relative;overflow:hidden}
+.slide::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(58,191,173,0.25),transparent)}
+
+.slide-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35}
+.orb-1{width:500px;height:500px;top:-150px;right:-100px;background:radial-gradient(circle,rgba(26,53,64,1) 0%,rgba(30,58,71,.6) 60%,transparent 100%)}
+.orb-2{width:400px;height:400px;bottom:-100px;left:-80px;background:radial-gradient(circle,rgba(20,45,58,1) 0%,rgba(26,46,56,.4) 60%,transparent 100%)}
+.orb-t{width:300px;height:300px;top:20%;right:10%;background:var(--glow);opacity:.5}
+
+.slide-inner{width:100%;max-width:1100px;position:relative;z-index:1}
+
+.slide-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent-teal);margin-bottom:16px;opacity:.8;text-align:center}
+.slide h2{font-size:clamp(28px,4vw,52px);font-weight:800;line-height:1.12;letter-spacing:-1px;margin-bottom:36px}
+.slide h3{font-size:clamp(18px,2.2vw,28px);font-weight:700;margin-bottom:20px}
+.highlight-yellow{background:var(--accent-yellow);color:var(--bg-deep);padding:1px 8px;border-radius:3px}
+.text-teal{color:var(--accent-teal)}.text-yellow{color:var(--accent-yellow)}.text-green{color:var(--accent-green)}.text-cyan{color:var(--accent-cyan)}.text-dim{color:var(--text-dim)}
+.body-text{font-size:17px;line-height:1.75;color:var(--text-dim);max-width:740px}.body-text strong{color:var(--text)}
+.slide-divider{text-align:center}.slide-divider h2{font-size:clamp(36px,5.5vw,72px);letter-spacing:-2px}
+
+.insight{background:rgba(58,191,173,.06);border-left:3px solid var(--accent-teal);padding:20px 24px;border-radius:0 10px 10px 0;max-width:780px;font-size:15px;line-height:1.7;color:var(--text-dim)}
+.insight strong{color:var(--text)}
+.insight-center{border-left:none;border-top:3px solid var(--accent-teal);border-radius:0 0 10px 10px;text-align:center}
+.insight-green{border-left:none;border-top:3px solid var(--accent-green);border-radius:0 0 10px 10px;text-align:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.35s}.rd4{transition-delay:.5s}
+
+.slide-counter{position:fixed;top:72px;right:28px;z-index:100;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);background:rgba(20,37,48,.7);backdrop-filter:blur(8px);padding:4px 12px;border-radius:20px;border:1px solid var(--border)}
+.key-hint{position:fixed;bottom:16px;right:28px;z-index:100;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted)}
+.key-hint kbd{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:3px;padding:1px 5px}
+
+/* Navigation Bar */
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;background:rgba(20,37,48,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo img{height:28px;opacity:.85}
+.nav-links{display:flex;gap:4px}
+.nav-link{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .2s,background .2s}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-link.active{color:var(--accent-teal);background:rgba(58,191,173,.08)}
+.nav-partners{display:flex;align-items:center;gap:16px}
+.nav-partners img{height:24px;opacity:.6}
+.nav-partners span{font-size:14px;color:var(--text-muted)}
+.slide{padding-top:80px}
+.slide:first-of-type{padding-top:60px}
+/* Timeline */
+.timeline{display:flex;gap:0;width:100%;max-width:960px;overflow-x:auto;padding:20px 0}
+.tl-item{flex:1;min-width:140px;position:relative;padding:16px 12px;text-align:center}
+.tl-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-teal)}
+.tl-item::after{content:'';position:absolute;top:-4px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--accent-teal);transform:translateX(-50%)}
+.tl-item .tl-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);margin-top:8px}
+.tl-item .tl-name{font-size:13px;font-weight:600;margin-top:6px}
+.tl-item .tl-detail{font-size:11px;color:var(--text-dim);margin-top:4px}
+.tl-item.highlight::after{background:var(--accent-green);width:14px;height:14px;top:-6px}
+.tl-item.highlight .tl-name{color:var(--accent-green)}
+/* Capacity viz */
+.capacity-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;width:100%;max-width:1000px;align-items:stretch}
+@media(max-width:800px){.capacity-grid{grid-template-columns:1fr}}
+.capacity-panel{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column}
+.capacity-panel h4{font-size:16px;font-weight:700;margin-bottom:4px;text-align:center;letter-spacing:-.3px}
+.capacity-panel .cap-total{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);margin-bottom:18px;letter-spacing:1.5px;text-transform:uppercase}
+.capacity-panel .model-row{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.capacity-panel .model-row:last-of-type{border:none}
+.capacity-panel .model-row .mr-name{font-size:12.5px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.capacity-panel .model-row .mr-mem{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11px;color:var(--text-dim);text-align:right}
+.capacity-panel .mem-bar{grid-column:1/-1;height:4px;background:rgba(255,255,255,.04);border-radius:2px;overflow:hidden;margin-top:2px}
+.capacity-panel .mem-bar .mem-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent-teal),var(--accent-green))}
+.cap-plus{display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:32px;color:var(--text-muted);font-weight:300}
+/* Score matrix */
+.score-matrix{width:100%;max-width:1040px;background:var(--bg-card-dark);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.score-matrix table{width:100%;border-collapse:collapse;font-size:13px}
+.score-matrix thead{background:rgba(255,255,255,.02)}
+.score-matrix th{padding:14px 10px;text-align:center;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border);white-space:nowrap;font-weight:600}
+.score-matrix th:first-child{text-align:left;padding-left:22px}
+.score-matrix th:last-child{padding-right:22px}
+.score-matrix td{padding:13px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04);font-family:'JetBrains Mono',monospace;font-weight:500}
+.score-matrix tbody tr:last-child td{border-bottom:none}
+.score-matrix tbody tr:hover{background:rgba(255,255,255,.02)}
+.score-matrix td:first-child{text-align:left;font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;padding-left:22px;position:relative}
+.score-matrix td:last-child{padding-right:22px}
+.score-matrix .sc-excellent{color:var(--accent-green)}.score-matrix .sc-good{color:var(--accent-teal)}.score-matrix .sc-fair{color:var(--accent-yellow)}.score-matrix .sc-poor{color:var(--accent-orange)}
+.score-matrix .total{font-weight:700;font-size:14px;color:var(--text)}
+.score-matrix .time{color:var(--text-dim);font-size:12px}
+.score-matrix tr.local td:first-child::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent-green)}
+.score-matrix tr.api td:first-child::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent-orange)}
+/* Model status cards */
+.model-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:960px}
+@media(max-width:800px){.model-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.model-cards{grid-template-columns:1fr}}
+.model-card{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:10px;padding:20px 18px;text-align:center;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;gap:8px;min-height:150px;justify-content:space-between}
+.model-card:hover{border-color:rgba(58,191,173,.3);transform:translateY(-2px)}
+.model-card .mc-name{font-size:14px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+.model-card .mc-detail{font-size:11px;color:var(--text-dim);line-height:1.5;font-family:'JetBrains Mono',monospace}
+.model-card .mc-status{font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 12px;border-radius:100px;display:inline-block;letter-spacing:1px;font-weight:600;align-self:center}
+.mc-status.queued{background:rgba(79,112,128,.2);color:var(--text-muted);border:1px solid rgba(79,112,128,.3)}
+.mc-status.running{background:rgba(58,191,173,.15);color:var(--accent-teal);border:1px solid rgba(58,191,173,.3)}
+.mc-status.done{background:rgba(118,185,0,.15);color:var(--accent-green);border:1px solid rgba(118,185,0,.3)}
+/* Scatter plot */
+.scatter-plot{width:100%;max-width:880px;position:relative;background:var(--bg-card-dark);border:1px solid var(--border);border-radius:14px;padding:28px 40px 64px 72px}
+.scatter-plot .axis-y-label{position:absolute;left:18px;top:50%;transform:rotate(-90deg) translate(50%,-50%);transform-origin:left center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
+.scatter-plot .axis-x-label{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase}
+.scatter-area{position:relative;width:100%;height:420px;border-left:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
+.scatter-gridline{position:absolute;pointer-events:none}
+.scatter-gridline.h{left:0;right:0;height:1px;background:rgba(255,255,255,.05)}
+.scatter-gridline.v{top:0;bottom:0;width:1px;background:rgba(255,255,255,.05)}
+.scatter-tick{position:absolute;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted)}
+.scatter-tick.y{right:calc(100% + 8px);transform:translateY(-50%);text-align:right}
+.scatter-tick.x{top:calc(100% + 8px);transform:translateX(-50%);text-align:center}
+.scatter-dot{position:absolute;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;cursor:default;transition:transform .2s,box-shadow .2s;transform:translate(-50%,50%);z-index:2}
+.scatter-dot:hover{transform:translate(-50%,50%) scale(1.25);z-index:10;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.scatter-dot.local{background:rgba(118,185,0,.28);border:2px solid var(--accent-green);color:var(--accent-green)}
+.scatter-dot.api{background:rgba(232,148,58,.28);border:2px solid var(--accent-orange);color:var(--accent-orange)}
+.scatter-tooltip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--bg-deep);border:1px solid var(--border);border-radius:6px;padding:7px 11px;font-size:11px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:0 6px 20px rgba(0,0,0,.4);font-family:'Inter',sans-serif;font-weight:500;color:var(--text)}
+.scatter-dot:hover .scatter-tooltip{opacity:1}
+.scatter-legend{display:flex;gap:32px;justify-content:center;margin-top:20px;font-size:13px;color:var(--text-dim);padding:10px 16px;background:var(--bg-card-dark);border:1px solid var(--border);border-radius:8px;width:fit-content;margin-left:auto;margin-right:auto}
+.scatter-legend .leg-item{display:flex;align-items:center;gap:8px}
+.scatter-legend .leg-swatch{width:12px;height:12px;border-radius:50%}
+.scatter-legend .leg-swatch.local{background:rgba(118,185,0,.35);border:2px solid var(--accent-green)}
+.scatter-legend .leg-swatch.api{background:rgba(232,148,58,.35);border:2px solid var(--accent-orange)}
+/* Page footer */
+.page-footer{padding:40px;text-align:center;border-top:1px solid var(--border)}
+.page-footer .partner-row{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:16px}
+.page-footer .partner-row img{height:28px;opacity:.6}
+.page-footer .partner-row span{font-size:16px;color:var(--text-muted)}
+.page-footer .copyright{font-size:12px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo"><img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition"></a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="sovereign-ai.html" class="nav-link">Sovereign AI</a>
+    <a href="model-selection.html" class="nav-link active">Model Selection</a>
+    <a href="no-regrets.html" class="nav-link">No-Regrets</a>
+    <a href="benchmarks.html" class="nav-link">Live Benchmarks</a>
+  </div>
+  <div class="nav-partners">
+    <span>Dell Technologies</span>
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="color:var(--accent-green)">NVIDIA</span>
+  </div>
+</nav>
+
+<div class="slide-counter" id="counter">01 / 07</div>
+<div class="key-hint"><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</div>
+
+<!-- Section 1: Title -->
+<section class="slide slide-divider" id="s1">
+<div class="slide-bg"><div class="orb orb-t" style="top:30%;left:30%;width:400px;height:400px"></div></div>
+<div class="slide-inner" style="text-align:center">
+<div class="slide-label reveal">Use Case 2</div>
+<h2 class="reveal rd1">The Best Open Source Models,<br><span class="text-green">Always Available</span></h2>
+<p class="body-text reveal rd2" style="text-align:center;margin:0 auto">We benchmark &amp; select the best open-source models running on <span style="color:#0085CA">Dell Pro Max</span> with <span class="text-green">NVIDIA GB10</span></p>
+</div>
+</section>
+
+<!-- Section 2: Model Landscape Timeline -->
+<section class="slide" id="s2">
+<div class="slide-bg"><div class="orb orb-2"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<h2 class="reveal" style="text-align:center">A New Model <span class="text-teal">Every Week</span></h2>
+<div class="timeline reveal rd1">
+  <div class="tl-item">
+    <div class="tl-date">Feb 2026</div>
+    <div class="tl-name">Qwen3-Coder-30B</div>
+    <div class="tl-detail">30B MoE</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Feb 2026</div>
+    <div class="tl-name">Nemotron Super 120B</div>
+    <div class="tl-detail">120B MoE</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Mar 2026</div>
+    <div class="tl-name">Llama 4 Scout</div>
+    <div class="tl-detail">109B MoE</div>
+  </div>
+  <div class="tl-item highlight">
+    <div class="tl-date">Mar 2026</div>
+    <div class="tl-name">Qwen3.5-122B</div>
+    <div class="tl-detail">122B MoE &mdash; ties Opus</div>
+  </div>
+  <div class="tl-item highlight">
+    <div class="tl-date">Apr 2</div>
+    <div class="tl-name">Gemma 4 31B</div>
+    <div class="tl-detail">31B dense</div>
+  </div>
+  <div class="tl-item highlight">
+    <div class="tl-date">Apr 7</div>
+    <div class="tl-name">GLM-5.1</div>
+    <div class="tl-detail">744B MoE &middot; #1 SWE-bench Pro</div>
+  </div>
+</div>
+<div class="insight insight-center reveal rd2" style="margin-top:20px">If you depend on a single cloud API, you <strong>miss models</strong> that may be better for your use case.</div>
+</div>
+</section>
+
+<!-- Section 3: What Fits on Dell Pro Max -->
+<section class="slide" id="s3">
+<div class="slide-bg"><div class="orb orb-1"></div><div class="orb orb-t" style="top:60%;left:5%"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">Capacity</div>
+<h2 class="reveal rd1" style="text-align:center">What Fits on <span style="color:#0085CA">Dell Pro Max</span> with <span class="text-green">NVIDIA GB10</span></h2>
+<div class="capacity-grid reveal rd2">
+  <div class="capacity-panel">
+    <h4>Single Node</h4>
+    <div class="cap-total">128 GB Unified Memory</div>
+    <div class="model-row"><span class="mr-name">Qwen3-Coder-30B</span><span class="mr-mem">32 GB</span><div class="mem-bar"><div class="mem-fill" style="width:25%"></div></div></div>
+    <div class="model-row"><span class="mr-name">Kimi-Dev-72B</span><span class="mr-mem">40 GB</span><div class="mem-bar"><div class="mem-fill" style="width:31%"></div></div></div>
+    <div class="model-row"><span class="mr-name">Gemma 4 31B</span><span class="mr-mem">62 GB</span><div class="mem-bar"><div class="mem-fill" style="width:48%"></div></div></div>
+    <div class="model-row"><span class="mr-name">Nemotron Super 120B</span><span class="mr-mem">62 GB</span><div class="mem-bar"><div class="mem-fill" style="width:48%"></div></div></div>
+    <div class="model-row"><span class="mr-name">Qwen3.5-122B</span><span class="mr-mem">76 GB</span><div class="mem-bar"><div class="mem-fill" style="width:59%"></div></div></div>
+    <div class="model-row"><span class="mr-name">MiniMax M2.7 Q3_K_M</span><span class="mr-mem">101 GB</span><div class="mem-bar"><div class="mem-fill" style="width:79%"></div></div></div>
+  </div>
+  <div class="cap-plus">+</div>
+  <div class="capacity-panel">
+    <h4>Dual Node RPC</h4>
+    <div class="cap-total">256 GB &middot; 200 Gbps Link</div>
+    <div class="model-row"><span class="mr-name">Qwen3-235B Q5_K_M</span><span class="mr-mem">166 GB</span><div class="mem-bar"><div class="mem-fill" style="width:65%"></div></div></div>
+    <div class="model-row"><span class="mr-name">MiniMax M2.7 Q5_K_M</span><span class="mr-mem">169 GB</span><div class="mem-bar"><div class="mem-fill" style="width:66%"></div></div></div>
+    <div class="model-row"><span class="mr-name">GLM-5.1 w2a16</span><span class="mr-mem">200 GB</span><div class="mem-bar"><div class="mem-fill" style="width:78%"></div></div></div>
+    <div class="model-row"><span class="mr-name">DeepSeek V3.2 Q4</span><span class="mr-mem">200 GB</span><div class="mem-bar"><div class="mem-fill" style="width:78%"></div></div></div>
+  </div>
+</div>
+<div class="insight insight-green reveal rd3" style="margin-top:28px;max-width:920px">Two <span style="color:#0085CA">Dell Pro Max</span> with <span class="text-green">NVIDIA GB10</span> connected via <strong>200Gbps RDMA</strong> &mdash; run models up to <strong>400B+ parameters</strong> on your desk.</div>
+</div>
+</section>
+
+<!-- Section 4: Benchmark Results Table -->
+<section class="slide" id="s4">
+<div class="slide-bg"><div class="orb orb-t" style="top:10%;right:5%"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">Aimbition Coding Benchmark Lab</div>
+<h2 class="reveal rd1" style="text-align:center">Results from Aimbition's <span class="text-teal">Coding Benchmark Lab</span></h2>
+<p class="body-text reveal rd2" style="text-align:center;margin:0 auto 32px">5 real-world coding tasks &mdash; Full-stack app, CLI tool, bug fix, refactor, API client</p>
+<div class="score-matrix reveal rd3">
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th>Full-Stack<br>/10</th>
+  <th>CLI<br>/10</th>
+  <th>Bug Fix<br>/12</th>
+  <th>Refactor<br>/10</th>
+  <th>API<br>/10</th>
+  <th>Total<br>/52</th>
+  <th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="api">
+  <td>Claude Opus 4.6</td>
+  <td class="sc-good">8</td>
+  <td class="sc-excellent">10</td>
+  <td class="sc-excellent">12</td>
+  <td class="sc-excellent">9</td>
+  <td class="sc-excellent">10</td>
+  <td class="total">49</td>
+  <td class="time">7 min</td>
+</tr>
+<tr class="local">
+  <td>Qwen3.5-122B</td>
+  <td class="sc-excellent">9</td>
+  <td class="sc-excellent">10</td>
+  <td class="sc-excellent">12</td>
+  <td class="sc-excellent">9</td>
+  <td class="sc-excellent">9</td>
+  <td class="total">49</td>
+  <td class="time">64 min</td>
+</tr>
+<tr class="api">
+  <td>Claude Sonnet 4.6</td>
+  <td class="sc-good">8</td>
+  <td class="sc-excellent">10</td>
+  <td class="sc-excellent">12</td>
+  <td class="sc-excellent">9</td>
+  <td class="sc-excellent">9</td>
+  <td class="total">48</td>
+  <td class="time">9 min</td>
+</tr>
+<tr class="local">
+  <td>Nemotron Super 120B</td>
+  <td class="sc-excellent">9</td>
+  <td class="sc-excellent">10</td>
+  <td class="sc-excellent">12</td>
+  <td class="sc-excellent">9</td>
+  <td class="sc-good">8</td>
+  <td class="total">48</td>
+  <td class="time">150 min</td>
+</tr>
+<tr class="local">
+  <td>Nemotron Nano 30B</td>
+  <td class="sc-poor">2</td>
+  <td class="sc-excellent">10</td>
+  <td class="sc-excellent">12</td>
+  <td class="sc-excellent">9</td>
+  <td class="sc-excellent">10</td>
+  <td class="total">43</td>
+  <td class="time">63 min</td>
+</tr>
+<tr class="local">
+  <td>Qwen3-Coder-30B</td>
+  <td class="sc-poor">2</td>
+  <td class="sc-excellent">10</td>
+  <td class="sc-excellent">12</td>
+  <td class="sc-good">7</td>
+  <td class="sc-excellent">10</td>
+  <td class="total">41</td>
+  <td class="time">30 min</td>
+</tr>
+<tr class="local">
+  <td>MiniMax-M2.7 Q5 (dual)</td>
+  <td class="sc-good">8</td>
+  <td class="sc-excellent">9</td>
+  <td class="sc-excellent">12</td>
+  <td class="sc-good">8</td>
+  <td class="sc-fair">6</td>
+  <td class="total">43</td>
+  <td class="time">47 min</td>
+</tr>
+<tr class="local">
+  <td>MiniMax-M2.5 Q3 (single)</td>
+  <td class="sc-poor">2</td>
+  <td class="sc-excellent">10</td>
+  <td class="sc-excellent">12</td>
+  <td class="sc-fair">6</td>
+  <td class="sc-good">8</td>
+  <td class="total">38</td>
+  <td class="time">53 min</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- Section 5: Score vs Time Scatter -->
+<section class="slide" id="s5">
+<div class="slide-bg"><div class="orb orb-2"></div><div class="orb orb-t" style="top:40%;left:50%"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;zoom:.8;-moz-transform:scale(.8);-moz-transform-origin:center top">
+<div class="slide-label reveal">Trade-off</div>
+<h2 class="reveal rd1" style="text-align:center">The Trade-off: <span class="text-teal">Quality</span> vs <span class="text-yellow">Speed</span></h2>
+<div class="scatter-plot reveal rd2">
+  <div class="axis-y-label">Score (/52)</div>
+  <div class="axis-x-label">Time (minutes)</div>
+  <div class="scatter-area">
+    <!-- Horizontal grid lines at score: 10, 20, 30, 40, 52 (0%, 19.2%, 38.5%, 57.7%, 76.9%, 100%) -->
+    <div class="scatter-gridline h" style="bottom:19.2%"></div>
+    <div class="scatter-gridline h" style="bottom:38.5%"></div>
+    <div class="scatter-gridline h" style="bottom:57.7%"></div>
+    <div class="scatter-gridline h" style="bottom:76.9%"></div>
+    <div class="scatter-gridline h" style="bottom:100%"></div>
+    <!-- Vertical grid lines at time: 30, 60, 90, 120, 150 min (20%, 40%, 60%, 80%, 100%) -->
+    <div class="scatter-gridline v" style="left:20%"></div>
+    <div class="scatter-gridline v" style="left:40%"></div>
+    <div class="scatter-gridline v" style="left:60%"></div>
+    <div class="scatter-gridline v" style="left:80%"></div>
+    <div class="scatter-gridline v" style="left:100%"></div>
+
+    <!-- Y-axis tick labels -->
+    <div class="scatter-tick y" style="bottom:0">0</div>
+    <div class="scatter-tick y" style="bottom:19.2%">10</div>
+    <div class="scatter-tick y" style="bottom:38.5%">20</div>
+    <div class="scatter-tick y" style="bottom:57.7%">30</div>
+    <div class="scatter-tick y" style="bottom:76.9%">40</div>
+    <div class="scatter-tick y" style="bottom:100%">52</div>
+
+    <!-- X-axis tick labels -->
+    <div class="scatter-tick x" style="left:0">0</div>
+    <div class="scatter-tick x" style="left:20%">30</div>
+    <div class="scatter-tick x" style="left:40%">60</div>
+    <div class="scatter-tick x" style="left:60%">90</div>
+    <div class="scatter-tick x" style="left:80%">120</div>
+    <div class="scatter-tick x" style="left:100%">150</div>
+
+    <!-- Claude Opus: 7min, 49/52  →  x=7/150=4.7%, y=49/52=94.2% -->
+    <div class="scatter-dot api" style="left:4.7%;bottom:94.2%">
+      <span>O</span>
+      <div class="scatter-tooltip">Claude Opus 4.6 &mdash; 49/52, 7 min</div>
+    </div>
+    <!-- Claude Sonnet: 9min, 48/52  →  x=6%, y=92.3% (offset slightly to avoid Opus overlap) -->
+    <div class="scatter-dot api" style="left:9%;bottom:89%">
+      <span>S</span>
+      <div class="scatter-tooltip">Claude Sonnet 4.6 &mdash; 48/52, 9 min</div>
+    </div>
+    <!-- Qwen3-Coder-30B: 30min, 41/52  →  x=20%, y=78.8% -->
+    <div class="scatter-dot local" style="left:20%;bottom:78.8%">
+      <span>Qc</span>
+      <div class="scatter-tooltip">Qwen3-Coder-30B &mdash; 41/52, 30 min</div>
+    </div>
+    <!-- MiniMax M2.7 Q5 dual: 47min, 43/52  →  x=31.3%, y=82.7% -->
+    <div class="scatter-dot local" style="left:31.3%;bottom:82.7%">
+      <span>M7</span>
+      <div class="scatter-tooltip">MiniMax M2.7 Q5 (dual) &mdash; 43/52, 47 min</div>
+    </div>
+    <!-- MiniMax M2.5 Q3: 53min, 38/52  →  x=35.3%, y=73.1% -->
+    <div class="scatter-dot local" style="left:35.3%;bottom:73.1%">
+      <span>M5</span>
+      <div class="scatter-tooltip">MiniMax M2.5 Q3 (single) &mdash; 38/52, 53 min</div>
+    </div>
+    <!-- Nemotron Nano: 63min, 43/52  →  x=42%, y=82.7% (offset x slightly from Qwen3.5) -->
+    <div class="scatter-dot local" style="left:42%;bottom:82.7%">
+      <span>Nn</span>
+      <div class="scatter-tooltip">Nemotron Nano 30B &mdash; 43/52, 63 min</div>
+    </div>
+    <!-- Qwen3.5-122B: 64min, 49/52  →  x=42.7%, y=94.2% -->
+    <div class="scatter-dot local" style="left:42.7%;bottom:94.2%">
+      <span>Q</span>
+      <div class="scatter-tooltip">Qwen3.5-122B &mdash; 49/52, 64 min</div>
+    </div>
+    <!-- Nemotron Super 120B: 150min, 48/52  →  x=100%, y=92.3% -->
+    <div class="scatter-dot local" style="left:100%;bottom:92.3%">
+      <span>N</span>
+      <div class="scatter-tooltip">Nemotron Super 120B &mdash; 48/52, 150 min</div>
+    </div>
+  </div>
+</div>
+<div class="scatter-legend reveal rd2">
+  <div class="leg-item"><span class="leg-swatch local"></span> Local (<span style="color:#0085CA">Dell Pro Max</span> + <span class="text-green">NVIDIA GB10</span>)</div>
+  <div class="leg-item"><span class="leg-swatch api"></span> Cloud API</div>
+</div>
+<div class="insight insight-green reveal rd3" style="margin-top:28px">Local models achieve <strong>94&ndash;100% of cloud quality</strong>. The trade-off is time, not capability.</div>
+</div>
+</section>
+
+<!-- Section 6: Coming to the Bench -->
+<section class="slide" id="s6">
+<div class="slide-bg"><div class="orb orb-1"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">Continuous Evaluation</div>
+<h2 class="reveal rd1" style="text-align:center">Coming to the <span class="text-teal">Bench</span></h2>
+<p class="body-text reveal rd2" style="text-align:center;margin:0 auto 24px">We continuously evaluate new models so <strong>you don't have to</strong>. A new open-source model drops every week &mdash; we benchmark it before you even hear about it.</p>
+<div class="model-cards reveal rd3">
+  <div class="model-card" style="border-top:2px solid var(--accent-green)">
+    <div class="mc-name">MiniMax M2.7 Q5 (Dual)</div>
+    <div class="mc-detail">229B MoE &middot; ~10B active &middot; 17.8 tok/s</div>
+    <div class="mc-status done">43/52 &middot; DONE</div>
+  </div>
+  <div class="model-card" style="border-top:2px solid var(--accent-green)">
+    <div class="mc-name">Nemotron Super 120B</div>
+    <div class="mc-detail">120B LatentMoE &middot; 12B active &middot; 15.6 tok/s</div>
+    <div class="mc-status done">40/52 &middot; DONE</div>
+  </div>
+  <div class="model-card" style="border-top:2px solid var(--accent-green)">
+    <div class="mc-name">Qwen3-235B Q5 (Dual)</div>
+    <div class="mc-detail">235B MoE &middot; 22B active &middot; 9.9 tok/s</div>
+    <div class="mc-status done">32/52 &middot; DONE</div>
+  </div>
+  <div class="model-card">
+    <div class="mc-name">GLM-5.1</div>
+    <div class="mc-detail">744B MoE &middot; #1 SWE-bench Pro</div>
+    <div class="mc-status queued">QUEUED</div>
+  </div>
+</div>
+<a href="benchmarks.html" class="reveal rd4" style="margin-top:28px;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent-teal);text-decoration:none;border:1px solid var(--accent-teal);padding:12px 28px;border-radius:8px;transition:background .2s;display:inline-block" onmouseover="this.style.background='rgba(58,191,173,.1)'" onmouseout="this.style.background='transparent'">See live results &rarr;</a>
+</div>
+</section>
+
+<!-- Section 7: What Aimbition Offers -->
+<section class="slide" id="s7">
+<div class="slide-bg"><div class="orb orb-1"></div><div class="orb orb-t" style="top:50%;left:10%"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">Our Services</div>
+<h2 class="reveal rd1" style="text-align:center">What <span class="text-green">Aimbition</span> Offers</h2>
+<div class="pillars-grid reveal rd2" style="grid-template-columns:repeat(3,1fr);max-width:960px">
+<div class="pillar" style="padding:28px 20px;text-align:left">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-teal);margin-bottom:12px">Model Selection Service</div>
+<div style="font-size:15px;font-weight:700;margin-bottom:10px">Find Your Best Model</div>
+<p style="font-size:13px;color:var(--text-dim);line-height:1.65;margin:0">We benchmark models against <strong style="color:var(--text)">YOUR codebase</strong> and recommend the best fit for your specific use cases and constraints.</p>
+</div>
+<div class="pillar" style="padding:28px 20px;text-align:left">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-green);margin-bottom:12px">Dell Pro Max with NVIDIA GB10 Setup</div>
+<div style="font-size:15px;font-weight:700;margin-bottom:10px">Hardware &rarr; Production</div>
+<p style="font-size:13px;color:var(--text-dim);line-height:1.65;margin:0">We configure and optimize <strong style="color:var(--text)">single-node or dual-node</strong> inference on your hardware &mdash; from unboxing to serving models.</p>
+</div>
+<div class="pillar" style="padding:28px 20px;text-align:left">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-cyan);margin-bottom:12px">Continuous Model Evaluation</div>
+<div style="font-size:15px;font-weight:700;margin-bottom:10px">Always Current</div>
+<p style="font-size:13px;color:var(--text-dim);line-height:1.65;margin:0">We keep your model stack current as new open-source models are <strong style="color:var(--text)">released weekly</strong> &mdash; so you never fall behind.</p>
+</div>
+</div>
+<div class="insight insight-green reveal rd3" style="margin-top:28px">The open-source model landscape moves fast. <strong>Let us navigate it for you.</strong></div>
+</div>
+</section>
+
+<footer class="page-footer">
+  <div class="partner-row">
+    <img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition">
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="font-weight:600">Dell Technologies</span>
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="color:var(--accent-green);font-weight:600">NVIDIA</span>
+  </div>
+  <div class="copyright">Aimbition Oy &copy; 2026 &mdash; Dell Technology Event, April 2026</div>
+</footer>
+
+<script>
+const slides=document.querySelectorAll('.slide'),counter=document.getElementById('counter'),total=slides.length;
+slides.forEach(s=>new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){const i=Array.from(slides).indexOf(e.target)+1;counter.textContent=String(i).padStart(2,'0')+' / '+String(total).padStart(2,'0')}})},{threshold:.5}).observe(s));
+document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.12}).observe(r));
+function currentSlide(){return Array.from(slides).findIndex(function(s){var r=s.getBoundingClientRect();return r.top>=-100&&r.top<=200})}
+function advance(){var c=currentSlide();slides[Math.min(c+1,total-1)].scrollIntoView({behavior:'smooth'})}
+function goBack(){var c=currentSlide();slides[Math.max(c-1,0)].scrollIntoView({behavior:'smooth'})}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key===' '||e.key==='ArrowRight'||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();advance()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='Backspace'){e.preventDefault();goBack()}});
+document.addEventListener('click',function(e){if(e.target.closest('a,button,iframe'))return;advance()});
+</script>
+</body>
+</html>

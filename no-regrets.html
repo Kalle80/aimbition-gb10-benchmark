@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No-Regrets Engineering — Aimbition × Dell Technologies 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a2e38;--bg-deep:#142530;--bg-card:#1e3a47;--bg-card-dark:#0f1f28;--accent-teal:#3abfad;--accent-yellow:#f5d63d;--accent-orange:#e8943a;--accent-cyan:#4ac7e0;--accent-green:#76b900;--text:#e8eef0;--text-dim:#8aaab8;--text-muted:#4f7080;--border:rgba(255,255,255,0.07);--glow:rgba(58,191,173,0.06)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px 80px;position:relative;overflow:hidden}
+.slide::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(58,191,173,0.25),transparent)}
+
+.slide-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35}
+.orb-1{width:500px;height:500px;top:-150px;right:-100px;background:radial-gradient(circle,rgba(26,53,64,1) 0%,rgba(30,58,71,.6) 60%,transparent 100%)}
+.orb-2{width:400px;height:400px;bottom:-100px;left:-80px;background:radial-gradient(circle,rgba(20,45,58,1) 0%,rgba(26,46,56,.4) 60%,transparent 100%)}
+.orb-t{width:300px;height:300px;top:20%;right:10%;background:var(--glow);opacity:.5}
+
+.slide-inner{width:100%;max-width:1100px;position:relative;z-index:1}
+
+.slide-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent-teal);margin-bottom:16px;opacity:.8;text-align:center}
+.slide h2{font-size:clamp(28px,4vw,52px);font-weight:800;line-height:1.12;letter-spacing:-1px;margin-bottom:36px}
+.slide h3{font-size:clamp(18px,2.2vw,28px);font-weight:700;margin-bottom:20px}
+.highlight-yellow{background:var(--accent-yellow);color:var(--bg-deep);padding:1px 8px;border-radius:3px}
+.text-teal{color:var(--accent-teal)}.text-yellow{color:var(--accent-yellow)}.text-green{color:var(--accent-green)}.text-cyan{color:var(--accent-cyan)}.text-dim{color:var(--text-dim)}
+.body-text{font-size:17px;line-height:1.75;color:var(--text-dim);max-width:740px}.body-text strong{color:var(--text)}
+.slide-divider{text-align:center}.slide-divider h2{font-size:clamp(36px,5.5vw,72px);letter-spacing:-2px}
+
+.task-layout{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:40px;width:100%;max-width:960px;margin:0 auto}
+@media(max-width:900px){.task-layout{grid-template-columns:1fr;gap:32px}}
+.task-left{display:flex;align-items:stretch;gap:12px;justify-content:center}
+.task-axis{display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-muted);flex-shrink:0;padding:4px 0}
+.task-axis .line{width:2px;flex:1;margin:2px 0 6px;background:linear-gradient(to bottom,var(--accent-teal),transparent);position:relative}
+.task-axis .line::before{content:'\25B2';position:absolute;top:-12px;left:-5px;font-size:8px;color:var(--accent-teal)}
+.task-box{width:260px;border:1.5px solid rgba(255,255,255,.15);border-radius:16px;overflow:hidden;flex-shrink:0}
+.task-segment{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:14px;font-weight:500}
+.task-segment-top{height:80px;border-bottom:1px solid rgba(255,255,255,.1)}.task-segment-bottom{height:160px}
+.ms-table{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:12px;padding:20px 24px;width:100%}
+.ms-table .table-title{font-size:12px;color:var(--text-muted);margin-bottom:12px}
+.ms-table table{width:100%;border-collapse:collapse;font-size:13px}
+.ms-table th{text-align:left;padding:6px 0;color:var(--text-muted);font-weight:500;font-size:11px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.ms-table td{padding:7px 0;border-bottom:1px solid var(--border);color:var(--text-dim)}
+.ms-table td:last-child{font-family:'JetBrains Mono',monospace;font-weight:600;text-align:right;color:var(--text)}
+.ms-table .source{font-size:11px;color:var(--text-muted);margin-top:10px;font-style:italic}
+
+.bubble-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.bubble{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:var(--text-dim);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:500}
+
+.pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:920px}
+@media(max-width:800px){.pillars-grid{grid-template-columns:repeat(2,1fr)}}
+.pillar{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:10px;padding:22px 16px;font-size:14px;font-weight:600;text-align:center;line-height:1.4;transition:border-color .3s,transform .3s}
+.pillar:hover{border-color:var(--accent-teal);transform:translateY(-3px)}
+
+/* Adoption Levels Chart */
+.adopt-wrap{width:100%;max-width:1100px}
+.adopt-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.adopt-hdr h2{font-size:clamp(18px,2.5vw,28px);font-weight:700;letter-spacing:0}
+.adopt-hdr img{height:32px;opacity:.85}
+.adopt-body{display:flex;gap:0}
+.adopt-bkts{width:44px;flex-shrink:0;display:flex;flex-direction:column}
+.adopt-bkt{position:relative;display:flex;align-items:center}
+.adopt-bkt-agent{flex:3}.adopt-bkt-assist{flex:3.2}
+.adopt-bkt-line{position:absolute;left:0;top:4px;bottom:4px;width:1.5px;background:rgba(255,255,255,.28)}
+.adopt-bkt-line::before,.adopt-bkt-line::after{content:'';position:absolute;left:0;width:7px;height:1.5px;background:rgba(255,255,255,.28)}
+.adopt-bkt-line::before{top:0}.adopt-bkt-line::after{bottom:0}
+.adopt-bkt-txt{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;font-weight:600;line-height:1.5;margin-left:12px;white-space:nowrap}
+.adopt-bkt-txt em{display:block;font-style:italic;font-weight:400;color:var(--accent-teal);margin-top:2px;font-size:11px}
+.adopt-bkt-assist .adopt-bkt-txt em{color:var(--text-dim)}
+.adopt-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.adopt-chart{position:relative;flex:1}
+.adopt-cols{position:absolute;left:54px;right:0;top:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;z-index:0;pointer-events:none}
+.adopt-col-o{border:1px solid rgba(255,255,255,.06);border-radius:10px}
+.adopt-rw{display:flex;align-items:center;min-height:72px;position:relative;z-index:1}
+.adopt-rw-sm{min-height:56px}
+.adopt-lbl{width:54px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;padding-left:8px}
+.adopt-cells{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;min-width:0}
+.adopt-bar{padding:14px 10px;border-radius:6px;font-size:12.5px;font-weight:500;text-align:center;color:var(--text);opacity:0;transform:translateY(8px);line-height:1.3}
+.adopt-bar.show{opacity:1;transform:translateY(0);transition:opacity .55s ease,transform .55s ease}
+.bar-k{background:#0a151d;border:1px solid rgba(255,255,255,.05)}
+.bar-d{background:#12293a;border:1px solid rgba(255,255,255,.07)}
+.bar-l{background:rgba(140,175,195,.14);border:1px solid rgba(140,175,195,.08)}
+.bar-s{background:rgba(155,170,135,.3);border:1px solid rgba(155,170,135,.1)}
+.adopt-dot{border-top:2px dotted rgba(255,255,255,.12);margin:4px 0;position:relative;z-index:1}
+.adopt-roles{display:flex;margin-top:6px;position:relative;z-index:1}
+.adopt-role-sp{width:54px;flex-shrink:0}
+.adopt-role-g{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.adopt-role{text-align:center;font-size:13px;color:var(--text-dim);font-weight:500;line-height:1.35}
+
+/* No Regrets Work checklist */
+.nrw-grid{width:100%;max-width:700px;display:flex;flex-direction:column;gap:14px}
+.nrw-item{display:flex;align-items:flex-start;gap:14px;cursor:pointer;user-select:none}
+.nrw-check{width:20px;height:20px;border:2px solid rgba(255,255,255,.25);border-radius:4px;flex-shrink:0;margin-top:2px;transition:background .2s,border-color .2s}
+.nrw-text{font-size:17px;line-height:1.55;color:var(--text-dim);transition:opacity .2s}
+.nrw-text strong{color:var(--text)}
+.nrw-check.checked{background:var(--accent-green);border-color:var(--accent-green)}
+.nrw-check.checked::after{content:'\2713';color:var(--bg-deep);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.nrw-item.checked .nrw-text{opacity:.7}
+
+/* Pipeline diagram */
+.pipe-wrap{width:100%;max-width:1100px;margin:0 auto;position:relative}
+.pipe-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 10px}
+.pipe-card{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:8px;padding:10px 8px;font-size:11px;font-weight:500;text-align:center;line-height:1.35;color:var(--text)}
+.pipe-conn{display:grid;grid-template-columns:repeat(6,1fr);gap:0 10px;height:16px}
+.pipe-conn-c{position:relative}
+.pipe-conn-c::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:rgba(118,185,0,.3)}
+.pipe-arrows{display:flex;position:relative;z-index:1}
+.pipe-chev{flex:1;background:rgba(138,170,184,.2);padding:14px 8px;text-align:center;font-size:13px;font-weight:600;color:var(--text);line-height:1.3;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);margin-left:-10px}
+.pipe-chev:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);margin-left:0}
+
+/* Pipeline step animation */
+.pipe-anim{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.pipe-anim.show{opacity:1;transform:translateY(0)}
+
+/* Pillar step animation */
+.pillar-anim{opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .45s ease}
+.pillar-anim.show{opacity:1;transform:scale(1)}
+
+.insight{background:rgba(58,191,173,.06);border-left:3px solid var(--accent-teal);padding:20px 24px;border-radius:0 10px 10px 0;max-width:780px;font-size:15px;line-height:1.7;color:var(--text-dim)}
+.insight strong{color:var(--text)}
+.insight-center{border-left:none;border-top:3px solid var(--accent-teal);border-radius:0 0 10px 10px;text-align:center}
+.insight-green{border-left:none;border-top:3px solid var(--accent-green);border-radius:0 0 10px 10px;text-align:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.35s}.rd4{transition-delay:.5s}
+
+.slide-counter{position:fixed;top:20px;right:28px;z-index:100;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);background:rgba(20,37,48,.7);backdrop-filter:blur(8px);padding:4px 12px;border-radius:20px;border:1px solid var(--border)}
+.key-hint{position:fixed;bottom:16px;right:28px;z-index:100;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted)}
+.key-hint kbd{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:3px;padding:1px 5px}
+
+/* Navigation Bar */
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;background:rgba(20,37,48,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo img{height:28px;opacity:.85}
+.nav-links{display:flex;gap:4px}
+.nav-link{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .2s,background .2s}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-link.active{color:var(--accent-teal);background:rgba(58,191,173,.08)}
+.nav-partners{display:flex;align-items:center;gap:16px}
+.nav-partners img{height:24px;opacity:.6}
+.nav-partners span{font-size:14px;color:var(--text-muted)}
+.slide{padding-top:80px}
+.slide:first-of-type{padding-top:60px}
+/* Page footer */
+.page-footer{padding:40px;text-align:center;border-top:1px solid var(--border)}
+.page-footer .partner-row{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:16px}
+.page-footer .partner-row img{height:28px;opacity:.6}
+.page-footer .partner-row span{font-size:16px;color:var(--text-muted)}
+.page-footer .copyright{font-size:12px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo"><img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition"></a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="sovereign-ai.html" class="nav-link">Sovereign AI</a>
+    <a href="model-selection.html" class="nav-link">Model Selection</a>
+    <a href="no-regrets.html" class="nav-link active">No-Regrets</a>
+    <a href="benchmarks.html" class="nav-link">Live Benchmarks</a>
+  </div>
+  <div class="nav-partners">
+    <span>Dell Technologies</span>
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="color:var(--accent-green)">NVIDIA</span>
+  </div>
+</nav>
+
+<div class="slide-counter" id="counter">01 / 09</div>
+<div class="key-hint"><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</div>
+
+<!-- Section 1: Title -->
+<section class="slide slide-divider" id="s1">
+<div class="slide-bg"><div class="orb orb-t" style="top:30%;left:30%;width:400px;height:400px"></div></div>
+<div class="slide-inner" style="text-align:center">
+<div class="slide-label reveal">Use Case 3</div>
+<h2 class="reveal rd1">No-Regrets<br><span class="text-green">Engineering</span></h2>
+<p class="body-text reveal rd2" style="text-align:center;margin:0 auto">Build the Muscle Before You Need It</p>
+</div>
+</section>
+
+<!-- Section 2: Where Time Goes (from GTC s2) -->
+<section class="slide" id="s2">
+<div class="slide-bg"><div class="orb orb-2"></div></div>
+<div class="slide-inner">
+<h2 class="reveal" style="text-align:center">WHERE THE TIME IS USED WHEN WORKING?</h2>
+<div class="task-layout reveal rd1">
+<div class="task-left"><div class="task-axis"><span>Completed</span><div class="line"></div><span>Not Started</span></div>
+<div class="task-box"><div class="task-segment task-segment-top">Doing the work<br><span class="text-cyan" style="font-size:22px;font-weight:700;display:block;margin-top:4px">20%</span></div><div class="task-segment task-segment-bottom">Analysing &amp; gathering information<br><span class="text-teal" style="font-size:22px;font-weight:700">80%</span></div></div></div>
+<div class="ms-table"><div class="table-title">Representative breakdown (Microsoft survey):</div><table><tr><th>Activity</th><th>%</th></tr><tr><td>Coding (writing/reading)</td><td>15%</td></tr><tr><td>Debugging / Bug-fixing</td><td>14%</td></tr><tr><td>Testing</td><td>8%</td></tr><tr><td>Planned Meetings</td><td>15%</td></tr><tr><td>Email</td><td>10%</td></tr><tr><td>Helping / Mentoring</td><td>5%</td></tr><tr><td>Others (doc, admin&hellip;)</td><td>~25%</td></tr></table><div class="source">Microsoft Research &ndash; Today was a Good Day</div></div>
+</div>
+<div class="bubble-row reveal rd2"><div class="bubble">Requirements</div><div class="bubble">Design</div><div class="bubble">Specification</div><div class="bubble">Coding</div><div class="bubble">Research</div><div class="bubble">Documentation</div><div class="bubble">Cloud Automation</div><div class="bubble">Compliance</div><div class="bubble">Refactoring</div></div>
+</div>
+</section>
+
+<!-- Section 3: SDLC Pipeline (from GTC s3) -->
+<section class="slide" id="s3">
+<div class="slide-bg"><div class="orb orb-t" style="top:60%;left:5%"></div></div>
+<div class="slide-inner">
+<h2 class="reveal" style="text-align:center">SO HOW MUCH CAN YOU AUTOMATE?</h2>
+<div class="pipe-wrap" id="pipeChart">
+<div class="pipe-grid pipe-anim pipe-s2">
+<div class="pipe-card">Requirement specification Generator</div><div class="pipe-card">Design system "Enforcer"</div><div class="pipe-card">Acceptance Test Driven Developer</div><div class="pipe-card">Edge Test Case Generator</div><div class="pipe-card">Release notes Writer</div><div class="pipe-card">Incident Triage Worker</div>
+<div class="pipe-card">GDPR/NIS2/CRA Analyser</div><div class="pipe-card">Accessibility Auditor</div><div class="pipe-card">Interface Tests Oracle</div><div class="pipe-card">Flaky test Debugger</div><div class="pipe-card">Deployment risk Analyzer</div><div class="pipe-card">Root cause Analyzer</div>
+</div>
+<div class="pipe-conn pipe-anim pipe-s2"><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div></div>
+<div class="pipe-arrows pipe-anim pipe-s1">
+<div class="pipe-chev">Requirement<br>Analysis</div><div class="pipe-chev">Design</div><div class="pipe-chev">Development</div><div class="pipe-chev">Verification</div><div class="pipe-chev">Release &amp;<br>Deployment</div><div class="pipe-chev">Maintenance</div>
+</div>
+<div class="pipe-conn pipe-anim pipe-s2"><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div><div class="pipe-conn-c"></div></div>
+<div class="pipe-grid pipe-anim pipe-s2">
+<div class="pipe-card">Domain specific regulation Advisor</div><div class="pipe-card">Product Architecture Designer</div><div class="pipe-card">Dependency Watchdog</div><div class="pipe-card">Boundary &amp; edge-case Explorer</div><div class="pipe-card">Config &amp; secrets Enforcer</div><div class="pipe-card">FinOps Planner</div>
+<div class="pipe-card">User persona Simulator</div><div class="pipe-card">Heuristic Reviewer</div><div class="pipe-card">Technical documentation Writer</div><div class="pipe-card">Bug report Writer</div><div class="pipe-card">Software Quality Reviewer</div><div class="pipe-card">Technical Debt &amp; Security Analyser</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 4: The World is Changing (from GTC s6) -->
+<section class="slide" id="s4">
+<div class="slide-bg"><div class="orb orb-2"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<h2 class="reveal" style="text-align:center">THE WORLD OF SOFTWARE ENGINEERING<br><span class="highlight-yellow">IS CHANGING</span></h2>
+<div class="reveal rd3" style="display:flex;gap:48px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px">
+<div style="text-align:center;max-width:240px"><div style="font-size:56px;margin-bottom:12px">&#x1F4F1;</div><div style="font-size:18px;font-weight:700"><span class="highlight-yellow">SOFTWARE</span></div><div class="text-dim" style="font-size:15px;margin-top:4px">Made by Humans</div><div style="font-size:12px;color:var(--text-muted);margin-top:8px">Before GPT Moment</div></div>
+<div style="font-size:48px;color:var(--accent-teal)">&rarr;</div>
+<div style="text-align:center;max-width:280px"><div style="font-size:56px;margin-bottom:12px">&#x1F3ED;</div><div style="font-size:18px;font-weight:700"><span class="highlight-yellow">HYBRID SOFTWARE FACTORY</span></div><div class="text-dim" style="font-size:15px;margin-top:4px">that builds the Software</div><div style="font-size:12px;color:var(--text-muted);margin-top:8px">Today</div></div>
+</div>
+</div>
+</section>
+
+<!-- Section 5: No Regrets Checklist (from GTC s13) -->
+<section class="slide" id="s5">
+<div class="slide-bg"><div class="orb orb-1"></div><div class="orb orb-t" style="top:60%;right:15%"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">No Regrets Work</div>
+<h2 class="reveal rd1" style="text-align:center">What helps engineers,<br>helps the <span class="text-green">AI</span></h2>
+<p class="body-text reveal rd2" style="text-align:center;margin:0 auto 36px">Every item below makes your team faster <strong>today</strong> &mdash; and gives sovereign AI agents <span class="text-teal">uncapped potential</span> to multiply that advantage tomorrow. <strong>Aimbition helps you implement each one.</strong></p>
+<div class="nrw-grid reveal rd3">
+<div class="nrw-item"><div class="nrw-check"></div><div class="nrw-text">Standardize <strong>development environments</strong></div></div>
+<div class="nrw-item"><div class="nrw-check"></div><div class="nrw-text">Make any <strong>CLIs</strong> or <strong>APIs</strong> needed at development time</div></div>
+<div class="nrw-item"><div class="nrw-check"></div><div class="nrw-text">Improve deterministic <strong>validation</strong> (tests, linters, etc.)</div></div>
+<div class="nrw-item"><div class="nrw-check"></div><div class="nrw-text">Refactor for <strong>testability</strong> and <strong>ability to reason</strong> about the codebase</div></div>
+<div class="nrw-item"><div class="nrw-check"></div><div class="nrw-text">Write down <strong>external context</strong> and <strong>intentions</strong></div></div>
+<div class="nrw-item"><div class="nrw-check"></div><div class="nrw-text">Make <strong>each response</strong> during code review faster</div></div>
+<div class="nrw-item"><div class="nrw-check"></div><div class="nrw-text">Raise the bar on <strong>code review quality</strong></div></div>
+</div>
+</div>
+</section>
+
+<!-- Section 6: AI-Native Factory Pillars (from GTC s8) -->
+<section class="slide" id="s6">
+<div class="slide-bg"><div class="orb orb-1"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<h2 class="reveal" style="text-align:center">WHAT MAKES AI-NATIVE SOFTWARE FACTORY SUCCEED?</h2>
+<div class="pillars-grid" id="pillarsChart">
+<div class="pillar pillar-anim p-s1">Atomic Test &amp;<br>Design Oracles</div><div class="pillar pillar-anim p-s2">LLM Gateway<br>for LLMOps</div><div class="pillar pillar-anim p-s3">Platform<br>Engineering</div><div class="pillar pillar-anim p-s4">Decoupling of<br>Agents and LLMs</div>
+<div class="pillar pillar-anim p-s5">Actionable AI Policy<br>&amp; Training Paths</div><div class="pillar pillar-anim p-s6">Use Human Tools as<br>Agents' Memory</div><div class="pillar pillar-anim p-s7" style="border-color:var(--accent-orange);color:var(--accent-orange)">3rd Party AI Must Be<br>Second Class Citizen</div><div class="pillar pillar-anim p-s8" style="border-color:var(--accent-green);color:var(--accent-green)">Economical Use<br>of LLMs</div>
+</div>
+<div class="insight insight-center pillar-anim p-s9" style="margin-top:28px"><strong>Key principle:</strong> Own your AI stack. External AI for augmentation only &mdash; never as a core dependency.</div>
+</div>
+</section>
+
+<!-- Section 7: Adoption Levels (DISABLED - uncomment to re-enable)
+<section class="slide" id="s7">
+<div class="slide-bg"><div class="orb orb-t" style="top:10%;right:5%"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+<div class="adopt-wrap" id="adoptChart">
+<div class="adopt-hdr"><h2>GEN AI ADOPTION LEVELS FOR ENGINEERING</h2>
+<img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition"></div>
+<div class="adopt-body">
+<div class="adopt-bkts">
+<div class="adopt-bkt adopt-bkt-agent"><div class="adopt-bkt-line"></div><div class="adopt-bkt-txt"><span>"Agent driven"</span><em>the new standard</em></div></div>
+<div class="adopt-bkt adopt-bkt-assist"><div class="adopt-bkt-line"></div><div class="adopt-bkt-txt"><span>"Assistant driven"</span><em>scaling topped</em></div></div>
+</div>
+<div class="adopt-main">
+<div class="adopt-chart">
+<div class="adopt-cols"><div class="adopt-col-o"></div><div class="adopt-col-o"></div><div class="adopt-col-o"></div><div class="adopt-col-o"></div><div class="adopt-col-o"></div><div class="adopt-col-o"></div></div>
+<div class="adopt-rw"><div class="adopt-lbl">L6</div><div class="adopt-cells"><div class="adopt-bar bar-s a-l6" style="grid-column:1/-1">Organisation owned Agents that are under change management process</div></div></div>
+<div class="adopt-rw"><div class="adopt-lbl">L5</div><div class="adopt-cells"><div class="adopt-bar bar-s a-l5" style="grid-column:1/-1">Role based &amp; tool (MCP+A2A) enabled Agents</div></div></div>
+<div class="adopt-rw adopt-rw-sm"><div class="adopt-lbl">L4</div><div class="adopt-cells"><div class="adopt-bar bar-l a-l4" style="grid-column:1/2">Personal BO Agent</div><div class="adopt-bar bar-l a-l4" style="grid-column:2/3">Personal PO Agent</div><div class="adopt-bar bar-l a-l4" style="grid-column:3/4">Personal Arch Agent</div><div class="adopt-bar bar-l a-l4" style="grid-column:4/7">Personal IDE for Agentic development</div></div></div>
+<div class="adopt-dot"></div>
+<div class="adopt-rw"><div class="adopt-lbl">L3</div><div class="adopt-cells"><div class="adopt-bar bar-d a-l3" style="grid-column:1/4">Talk with your whole customer value stream</div><div class="adopt-bar bar-d a-l3" style="grid-column:4/7">Git Platform Agents</div></div></div>
+<div class="adopt-rw"><div class="adopt-lbl">L2</div><div class="adopt-cells"><div class="adopt-bar bar-d a-l2" style="grid-column:1/4">Talk with your Backlog</div><div class="adopt-bar bar-d a-l2" style="grid-column:4/7">Coding Assistant</div></div></div>
+<div class="adopt-rw"><div class="adopt-lbl">L1</div><div class="adopt-cells"><div class="adopt-bar bar-k a-l1" style="grid-column:1/-1">Generic GenAI Assistant with no Company context</div></div></div>
+</div>
+<div class="adopt-roles"><div class="adopt-role-sp"></div><div class="adopt-role-g"><div class="adopt-role">Business Owner</div><div class="adopt-role">Product Owner<br>R&amp;D Manager</div><div class="adopt-role">SW / Enterprise<br>Architect</div><div class="adopt-role">Software</div><div class="adopt-role">QA</div><div class="adopt-role">DevOps &amp; SRE</div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+End of disabled Section 7 -->
+
+<!-- Section 8: What Aimbition Offers -->
+<section class="slide" id="s8">
+<div class="slide-bg"><div class="orb orb-1"></div><div class="orb orb-t" style="top:50%;left:10%"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">Our Services</div>
+<h2 class="reveal rd1" style="text-align:center">How <span class="text-green">Aimbition</span> Gets You There</h2>
+<div class="pillars-grid reveal rd2" style="grid-template-columns:repeat(3,1fr);max-width:960px">
+<div class="pillar" style="padding:28px 20px;text-align:left">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-teal);margin-bottom:12px">SDLC AI Readiness Workshop</div>
+<div style="font-size:15px;font-weight:700;margin-bottom:10px">2-Day Assessment</div>
+<p style="font-size:13px;color:var(--text-dim);line-height:1.65;margin:0">We assess your engineering practices and create an <strong style="color:var(--text)">AI adoption roadmap</strong> tailored to your team's maturity and goals.</p>
+</div>
+<div class="pillar" style="padding:28px 20px;text-align:left">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-green);margin-bottom:12px">AI Adoption Roadmap</div>
+<div style="font-size:15px;font-weight:700;margin-bottom:10px">Create a Roadmap</div>
+<p style="font-size:13px;color:var(--text-dim);line-height:1.65;margin:0">We create a tailored <strong style="color:var(--text)">AI adoption roadmap</strong> with prioritized initiatives that accelerate both human and AI productivity in your engineering organization.</p>
+</div>
+<div class="pillar" style="padding:28px 20px;text-align:left">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-cyan);margin-bottom:12px">Agent Pipeline Design</div>
+<div style="font-size:15px;font-weight:700;margin-bottom:10px">Custom SDLC Automation</div>
+<p style="font-size:13px;color:var(--text-dim);line-height:1.65;margin:0">We design and deploy your <strong style="color:var(--text)">custom SDLC automation agents</strong> &mdash; from requirement analysis to maintenance.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 9: Call to Action -->
+<section class="slide slide-divider" id="s9">
+<div class="slide-bg"><div class="orb orb-t" style="top:30%;left:40%;width:500px;height:500px"></div></div>
+<div class="slide-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">The Call to Action</div>
+<h2 class="reveal rd1" style="font-size:clamp(32px,5vw,64px);margin-bottom:16px">Build the <span class="text-green">muscle</span> before<br>you need it.</h2>
+<p class="body-text reveal rd2" style="text-align:center;margin:0 auto 32px;font-size:20px">And let us be your <strong>adoption partner</strong>.</p>
+<div class="reveal rd3" style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;max-width:780px;margin-bottom:28px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="background:var(--bg-card-dark);border:1px solid var(--border);border-radius:12px;padding:24px 20px;text-align:left">
+<div style="font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-teal);margin-bottom:12px">Dell &amp; NVIDIA Partners</div>
+<p style="font-size:21px;color:var(--text-dim);line-height:1.6;margin:0">We help you demonstrate to your customers how they can <strong style="color:var(--text)">actually start using AI</strong> in software engineering</p>
+</div>
+<div style="background:var(--bg-card-dark);border:1px solid var(--border);border-radius:12px;padding:24px 20px;text-align:left">
+<div style="font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-green);margin-bottom:12px">Companies Exploring AI</div>
+<p style="font-size:21px;color:var(--text-dim);line-height:1.6;margin:0">Start with <strong style="color:var(--text)">one real use case</strong> on <span style="color:#0085CA">Dell Pro Max</span> with <span class="text-green">NVIDIA GB10</span>, not massive cloud investments &mdash; we help you build from there</p>
+</div>
+</div>
+<div style="display:flex;align-items:center"><img src="assets/qr-code.png" alt="QR Code — aimbition.com" style="width:220px;border-radius:12px;background:#fff;padding:10px"></div>
+</div>
+<div class="reveal rd4" style="display:flex;align-items:center;gap:20px">
+<img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition" style="height:32px;opacity:.8">
+<span style="color:var(--text-muted);font-size:18px">&times;</span>
+<span style="font-size:18px;font-weight:600">Dell Technologies</span>
+<span style="color:var(--text-muted);font-size:18px">&times;</span>
+<span style="font-size:18px;font-weight:600;color:var(--accent-green)">NVIDIA</span>
+</div>
+</div>
+</section>
+
+<footer class="page-footer">
+  <div class="partner-row">
+    <img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition">
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="font-weight:600">Dell Technologies</span>
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="color:var(--accent-green);font-weight:600">NVIDIA</span>
+  </div>
+  <div class="copyright">Aimbition Oy &copy; 2026 &mdash; Dell Technology Event, April 2026</div>
+</footer>
+
+<script>
+// Core elements
+var slides=document.querySelectorAll('.slide'),counter=document.getElementById('counter'),total=slides.length;
+
+// Slide counter observer
+slides.forEach(function(s){new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting){var i=Array.from(slides).indexOf(e.target)+1;counter.textContent=String(i).padStart(2,'0')+' / '+String(total).padStart(2,'0')}})},{threshold:.5}).observe(s)});
+
+// Reveal animation observer
+document.querySelectorAll('.reveal').forEach(function(r){new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.12}).observe(r)});
+
+// Adoption chart state machine
+var ac=document.getElementById('adoptChart'),adoptStep=0,adoptLvls=['a-l1','a-l2','a-l3','a-l4','a-l5','a-l6'];
+function adoptShow(n){adoptLvls.slice(0,n).forEach(function(c){ac.querySelectorAll('.'+c).forEach(function(b){b.classList.add('show')})});adoptLvls.slice(n).forEach(function(c){ac.querySelectorAll('.'+c).forEach(function(b){b.classList.remove('show')})})}
+
+// Pipeline state machine
+var pp=document.getElementById('pipeChart'),pipeStep=0,pipeSteps=['pipe-s1','pipe-s2'];
+function pipeShow(n){pipeSteps.slice(0,n).forEach(function(c){pp.querySelectorAll('.'+c).forEach(function(b){b.classList.add('show')})});pipeSteps.slice(n).forEach(function(c){pp.querySelectorAll('.'+c).forEach(function(b){b.classList.remove('show')})})}
+
+// Pillars state machine
+var pc=document.getElementById('pillarsChart'),pillarStep=0,pillarSteps=['p-s1','p-s2','p-s3','p-s4','p-s5','p-s6','p-s7','p-s8','p-s9'];
+function pillarShow(n){pillarSteps.slice(0,n).forEach(function(c){document.querySelectorAll('.'+c).forEach(function(b){b.classList.add('show')})});pillarSteps.slice(n).forEach(function(c){document.querySelectorAll('.'+c).forEach(function(b){b.classList.remove('show')})})}
+
+// Current slide detection
+function currentSlide(){return Array.from(slides).findIndex(function(s){var r=s.getBoundingClientRect();return r.top>=-100&&r.top<=200})}
+
+// Slide indices for state machines
+var s3idx=Array.from(slides).indexOf(document.getElementById('s3'));
+var s7idx=Array.from(slides).indexOf(document.getElementById('s7'));
+var s6idx=Array.from(slides).indexOf(document.getElementById('s6'));
+
+// Advance function
+function advance(){var c=currentSlide();if(c===s3idx&&pipeStep<2){pipeStep++;pipeShow(pipeStep)}else if(c===s7idx&&adoptStep<6){adoptStep++;adoptShow(adoptStep)}else if(c===s6idx&&pillarStep<9){pillarStep++;pillarShow(pillarStep)}else{slides[Math.min(c+1,total-1)].scrollIntoView({behavior:'smooth'})}}
+
+// Go back function
+function goBack(){var c=currentSlide();if(c===s3idx&&pipeStep>0){pipeStep--;pipeShow(pipeStep)}else if(c===s7idx&&adoptStep>0){adoptStep--;adoptShow(adoptStep)}else if(c===s6idx&&pillarStep>0){pillarStep--;pillarShow(pillarStep)}else{slides[Math.max(c-1,0)].scrollIntoView({behavior:'smooth'})}}
+
+// Keyboard navigation
+document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key===' '||e.key==='ArrowRight'||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();advance()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='Backspace'){e.preventDefault();goBack()}});
+
+// Click to advance (except on links, buttons, iframes, and nrw-items)
+document.addEventListener('click',function(e){if(e.target.closest('a,button,iframe,.nrw-item'))return;advance()});
+
+// Reset state machines when scrolling away
+new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting){if(e.target.id==='s3'){pipeStep=0;pipeShow(0)}}})},{threshold:.1}).observe(document.getElementById('s3'));
+new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting){if(e.target.id==='s7'){adoptStep=0;adoptShow(0)}}})},{threshold:.1}).observe(document.getElementById('s7'));
+new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting){pillarStep=0;pillarShow(0)}})},{threshold:.1}).observe(document.getElementById('s6'));
+
+// NRW checklist click handler
+document.querySelectorAll('.nrw-item').forEach(function(item){item.addEventListener('click',function(){item.classList.toggle('checked');item.querySelector('.nrw-check').classList.toggle('checked')})});
+</script>
+</body>
+</html>

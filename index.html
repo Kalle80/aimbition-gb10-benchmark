@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Software Engineering on Dell Pro Max with NVIDIA GB10 — Aimbition × Dell Technology Event 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a2e38;--bg-deep:#142530;--bg-card:#1e3a47;--bg-card-dark:#0f1f28;--accent-teal:#3abfad;--accent-yellow:#f5d63d;--accent-orange:#e8943a;--accent-cyan:#4ac7e0;--accent-green:#76b900;--text:#e8eef0;--text-dim:#8aaab8;--text-muted:#4f7080;--border:rgba(255,255,255,0.07);--glow:rgba(58,191,173,0.06)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px 80px;position:relative;overflow:hidden}
+.slide::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(58,191,173,0.25),transparent)}
+
+.slide-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35}
+.orb-1{width:500px;height:500px;top:-150px;right:-100px;background:radial-gradient(circle,rgba(26,53,64,1) 0%,rgba(30,58,71,.6) 60%,transparent 100%)}
+.orb-2{width:400px;height:400px;bottom:-100px;left:-80px;background:radial-gradient(circle,rgba(20,45,58,1) 0%,rgba(26,46,56,.4) 60%,transparent 100%)}
+.orb-t{width:300px;height:300px;top:20%;right:10%;background:var(--glow);opacity:.5}
+
+.slide-inner{width:100%;max-width:1100px;position:relative;z-index:1}
+
+.slide-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent-teal);margin-bottom:16px;opacity:.8;text-align:center}
+.slide h2{font-size:clamp(28px,4vw,52px);font-weight:800;line-height:1.12;letter-spacing:-1px;margin-bottom:36px}
+.slide h3{font-size:clamp(18px,2.2vw,28px);font-weight:700;margin-bottom:20px}
+.highlight-yellow{background:var(--accent-yellow);color:var(--bg-deep);padding:1px 8px;border-radius:3px}
+.text-teal{color:var(--accent-teal)}.text-yellow{color:var(--accent-yellow)}.text-green{color:var(--accent-green)}.text-cyan{color:var(--accent-cyan)}.text-dim{color:var(--text-dim)}
+.body-text{font-size:17px;line-height:1.75;color:var(--text-dim);max-width:740px}.body-text strong{color:var(--text)}
+.slide-divider{text-align:center}.slide-divider h2{font-size:clamp(36px,5.5vw,72px);letter-spacing:-2px}
+
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:80px;width:100%}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.hero-grid h1{font-size:clamp(26px,3.6vw,44px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:28px}
+.hero-right{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.hero-right img{width:260px}
+.hero-right .tagline{font-size:14px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted)}
+.author-block{margin-top:4px}.author-block .name{font-size:18px;font-weight:700}.author-block .role{font-size:14px;color:var(--text-dim);margin-top:2px}.author-block .event{font-size:13px;color:var(--text-muted);margin-top:12px;font-family:'JetBrains Mono',monospace;letter-spacing:.5px}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:860px;margin-bottom:32px}
+@media(max-width:768px){.stat-row{grid-template-columns:1fr}}
+.stat-card{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:12px;padding:28px 24px;text-align:center;border-top:3px solid var(--accent-teal)}
+.stat-card.warn{border-top-color:var(--accent-orange)}.stat-card.info{border-top-color:var(--accent-cyan)}
+.stat-card .num{font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:700;line-height:1;margin-bottom:10px}
+.stat-card .num.teal{color:var(--accent-teal)}.stat-card .num.orange{color:var(--accent-orange)}.stat-card .num.cyan{color:var(--accent-cyan)}.stat-card .num.green{color:var(--accent-green)}
+.stat-card .desc{font-size:13px;color:var(--text-dim);line-height:1.5}
+
+.insight{background:rgba(58,191,173,.06);border-left:3px solid var(--accent-teal);padding:20px 24px;border-radius:0 10px 10px 0;max-width:780px;font-size:15px;line-height:1.7;color:var(--text-dim)}
+.insight strong{color:var(--text)}
+.insight-center{border-left:none;border-top:3px solid var(--accent-teal);border-radius:0 0 10px 10px;text-align:center}
+.insight-green{border-left:none;border-top:3px solid var(--accent-green);border-radius:0 0 10px 10px;text-align:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.35s}.rd4{transition-delay:.5s}
+
+.slide-counter{position:fixed;top:72px;right:28px;z-index:100;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);background:rgba(20,37,48,.7);backdrop-filter:blur(8px);padding:4px 12px;border-radius:20px;border:1px solid var(--border)}
+.key-hint{position:fixed;bottom:16px;right:28px;z-index:100;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted)}
+.key-hint kbd{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:3px;padding:1px 5px}
+
+/* Navigation Bar */
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;background:rgba(20,37,48,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo img{height:28px;opacity:.85}
+.nav-links{display:flex;gap:4px}
+.nav-link{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .2s,background .2s}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-link.active{color:var(--accent-teal);background:rgba(58,191,173,.08)}
+.nav-partners{display:flex;align-items:center;gap:16px}
+.nav-partners img{height:24px;opacity:.6}
+.nav-partners span{font-size:14px;color:var(--text-muted)}
+/* Adjust slides for nav */
+.slide{padding-top:80px}
+.slide:first-of-type{padding-top:60px}
+/* Use case cards for home page */
+.usecase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;max-width:960px}
+@media(max-width:900px){.usecase-grid{grid-template-columns:1fr}}
+.usecase-card{background:var(--bg-card-dark);border:1px solid var(--border);border-radius:14px;padding:32px 24px;text-decoration:none;color:var(--text);transition:border-color .3s,transform .3s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.usecase-card:hover{border-color:var(--accent-teal);transform:translateY(-4px)}
+.usecase-card .uc-icon{font-size:48px}
+.usecase-card h3{font-size:20px;font-weight:700;margin:0}
+.usecase-card p{font-size:14px;color:var(--text-dim);line-height:1.5;margin:0}
+.usecase-card .uc-arrow{font-size:12px;color:var(--accent-teal);font-family:'JetBrains Mono',monospace;margin-top:auto;padding-top:8px}
+/* Page footer */
+.page-footer{padding:40px;text-align:center;border-top:1px solid var(--border)}
+.page-footer .partner-row{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:16px}
+.page-footer .partner-row img{height:28px;opacity:.6}
+.page-footer .partner-row span{font-size:16px;color:var(--text-muted)}
+.page-footer .copyright{font-size:12px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo"><img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition"></a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="sovereign-ai.html" class="nav-link">Sovereign AI</a>
+    <a href="model-selection.html" class="nav-link">Model Selection</a>
+    <a href="no-regrets.html" class="nav-link">No-Regrets</a>
+    <a href="benchmarks.html" class="nav-link">Live Benchmarks</a>
+  </div>
+  <div class="nav-partners">
+    <span>Dell Technologies</span>
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="color:var(--accent-green)">NVIDIA</span>
+  </div>
+</nav>
+
+<div class="slide-counter" id="counter">01 / 04</div>
+<div class="key-hint"><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</div>
+
+<!-- Section 1: Hero -->
+<section class="slide" id="s1">
+<div class="slide-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-t"></div></div>
+<div class="slide-inner">
+<div class="hero-grid">
+<div>
+<h1>AI-Powered Software Engineering on <span style="color:#0085CA">Dell Pro Max</span> with <span class="text-green">NVIDIA GB10</span></h1>
+<p class="body-text" style="margin-bottom:24px;max-width:480px">How Aimbition helps companies adopt AI-powered software engineering</p>
+<div class="author-block">
+<div class="name">Kalle M&auml;kel&auml;</div>
+<div class="role">Co-Founder &amp; CTO, Aimbition Oy</div>
+<div class="event">Dell Technology Event &middot; April 2026</div>
+</div>
+</div>
+<div class="hero-right">
+<img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition">
+<div class="tagline">Aim Higher With Your<br>Software Engineering</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 2: Three Use Cases -->
+<section class="slide" id="s2">
+<div class="slide-bg"><div class="orb orb-2"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">Our Services</div>
+<h2 class="reveal rd1" style="text-align:center">How We Help You <span class="text-green">Adopt AI</span></h2>
+<div class="usecase-grid reveal rd2">
+<a href="sovereign-ai.html" class="usecase-card" style="border-top:3px solid var(--accent-green)">
+<div class="uc-icon">🛡️</div>
+<h3>Sovereign AI Assessment</h3>
+<p>We help you evaluate sovereign AI readiness and deploy private inference</p>
+<div class="uc-arrow">LEARN MORE &rarr;</div>
+</a>
+<a href="model-selection.html" class="usecase-card" style="border-top:3px solid var(--accent-cyan)">
+<div class="uc-icon">🧠</div>
+<h3>Model Benchmarking &amp; Selection</h3>
+<p>We benchmark and select the best open-source models for your use case</p>
+<div class="uc-arrow">LEARN MORE &rarr;</div>
+</a>
+<a href="no-regrets.html" class="usecase-card" style="border-top:3px solid var(--accent-teal)">
+<div class="uc-icon">🔧</div>
+<h3>SDLC Transformation</h3>
+<p>We guide your engineering teams through no-regrets AI adoption</p>
+<div class="uc-arrow">LEARN MORE &rarr;</div>
+</a>
+</div>
+<div class="insight insight-green reveal rd3" style="margin-top:28px;max-width:960px">
+<strong>Every insight backed by real benchmark data from <span style="color:#0085CA">Dell Pro Max</span> with <span class="text-green">NVIDIA GB10</span> hardware</strong> &rarr; <a href="benchmarks.html" style="color:var(--accent-teal);text-decoration:none">See full results</a>
+</div>
+</div>
+</section>
+
+<!-- Section 3: Meet the Hardware -->
+<section class="slide" id="s3">
+<div class="slide-bg"><div class="orb orb-1"></div><div class="orb orb-t" style="top:50%;left:10%"></div></div>
+<div class="slide-inner" style="display:flex;flex-direction:column;align-items:center">
+<div class="slide-label reveal">The Test Bench</div>
+<h2 class="reveal rd1" style="text-align:center;margin-bottom:28px">Meet the <span style="color:#0085CA">Dell Pro Max</span> with <span class="text-green">NVIDIA GB10</span></h2>
+<div class="reveal rd2" style="display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;width:100%;max-width:1000px">
+<div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.4)"><img src="assets/gb10-testbench.jpg" alt="Dell Pro Max with NVIDIA GB10 test bench with Aimbition branding" style="width:100%;display:block"></div>
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-green);margin-bottom:14px">Specifications</div>
+<div style="background:var(--bg-card-dark);border:1px solid var(--border);border-radius:12px;padding:20px 24px">
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+<tr><td style="padding:8px 0;color:var(--text-dim);border-bottom:1px solid var(--border)">SoC</td><td style="padding:8px 0;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text);border-bottom:1px solid var(--border)">NVIDIA Grace Blackwell</td></tr>
+<tr><td style="padding:8px 0;color:var(--text-dim);border-bottom:1px solid var(--border)">GPU</td><td style="padding:8px 0;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text);border-bottom:1px solid var(--border)">Blackwell GPU</td></tr>
+<tr><td style="padding:8px 0;color:var(--text-dim);border-bottom:1px solid var(--border)">CPU</td><td style="padding:8px 0;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text);border-bottom:1px solid var(--border)">20-core Grace ARM</td></tr>
+<tr><td style="padding:8px 0;color:var(--text-dim);border-bottom:1px solid var(--border)">Unified Memory</td><td style="padding:8px 0;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text);border-bottom:1px solid var(--border)">128 GB LPDDR5X</td></tr>
+<tr><td style="padding:8px 0;color:var(--text-dim);border-bottom:1px solid var(--border)">AI Performance</td><td style="padding:8px 0;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--accent-green);border-bottom:1px solid var(--border)">200 TOPS (INT8)</td></tr>
+<tr><td style="padding:8px 0;color:var(--text-dim);border-bottom:1px solid var(--border)">Power</td><td style="padding:8px 0;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text);border-bottom:1px solid var(--border)">~100W TDP</td></tr>
+<tr><td style="padding:8px 0;color:var(--text-dim)">Form Factor</td><td style="padding:8px 0;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text)">Desktop Mini PC</td></tr>
+</table>
+</div>
+<p style="font-size:13px;color:var(--text-muted);margin-top:14px;line-height:1.5"><strong style="color:var(--accent-green)">Two units, 256 GB combined via RPC.</strong> Dual-node for models up to 400B+ parameters. Zero data leaves the building, zero per-token cost.</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="page-footer">
+  <div class="partner-row">
+    <img src="https://www.aimbition.com/hs-fs/hubfs/Logos/Aimbition_Logo_Combo_MinimumSafeZones_White_cropped.png" alt="Aimbition">
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="font-weight:600">Dell Technologies</span>
+    <span style="color:var(--text-muted)">&times;</span>
+    <span style="color:var(--accent-green);font-weight:600">NVIDIA</span>
+  </div>
+  <div class="copyright">Aimbition Oy &copy; 2026 &mdash; Dell Technology Event, April 2026</div>
+</footer>
+
+<script>
+const slides=document.querySelectorAll('.slide'),counter=document.getElementById('counter'),total=slides.length;
+slides.forEach(s=>new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){const i=Array.from(slides).indexOf(e.target)+1;counter.textContent=String(i).padStart(2,'0')+' / '+String(total).padStart(2,'0')}})},{threshold:.5}).observe(s));
+document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.12}).observe(r));
+function currentSlide(){return Array.from(slides).findIndex(function(s){var r=s.getBoundingClientRect();return r.top>=-100&&r.top<=200})}
+function advance(){var c=currentSlide();slides[Math.min(c+1,total-1)].scrollIntoView({behavior:'smooth'})}
+function goBack(){var c=currentSlide();slides[Math.max(c-1,0)].scrollIntoView({behavior:'smooth'})}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key===' '||e.key==='ArrowRight'||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();advance()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='Backspace'){e.preventDefault();goBack()}});
+document.addEventListener('click',function(e){if(e.target.closest('a,button,iframe'))return;advance()});
+</script>
+</body>
+</html>
